@@ -1,0 +1,90 @@
+:root {
+  --bg: #f7f7f9;
+  --surface: #ffffff;
+  --text: #16161d;
+  --muted: #5b5b6b;
+  --border: #e2e2ea;
+  --up: #1f8a4c;
+  --partial: #c98a00;
+  --down: #c62f2f;
+  --none: #d4d4dd;
+  --link: #3b3bb3;
+  --focus: #3b3bb3;
+  --on-state: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111117;
+    --surface: #1a1a22;
+    --text: #ededf2;
+    --muted: #a2a2b3;
+    --border: #2c2c38;
+    --up: #3fbf75;
+    --partial: #e5a92a;
+    --down: #ef5b5b;
+    --none: #3a3a47;
+    --link: #a5a5ff;
+    --focus: #a5a5ff;
+    --on-state: #0b0b10;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--link); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.top, main, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.top { display: flex; align-items: baseline; gap: 12px; padding-top: 32px; }
+.brand { font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+.sub { color: var(--muted); }
+
+h2 { font-size: 18px; margin: 32px 0 8px; }
+h3 { font-size: 16px; margin: 0; }
+
+.banner {
+  margin: 24px 0 4px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 20px;
+  color: var(--on-state);
+  background: var(--muted);
+}
+.banner[data-state="up"] { background: var(--up); }
+.banner[data-state="down"] { background: var(--down); }
+
+.meta, .hint { color: var(--muted); font-size: 14px; margin: 4px 0; }
+
+ul { list-style: none; padding: 0; margin: 0; }
+
+.service, .notice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.pill { font-size: 14px; font-weight: 600; }
+.pill.up { color: var(--up); }
+.pill.down { color: var(--down); }
+.pill.unknown { color: var(--muted); }
+
+.bars { display: flex; gap: 2px; margin: 10px 0 2px; height: 28px; }
+.bar { flex: 1; border-radius: 2px; background: var(--none); }
+.bar.up { background: var(--up); }
+.bar.partial { background: var(--partial); }
+.bar.down { background: var(--down); }
+
+.outages li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+
+footer { color: var(--muted); font-size: 14px; padding-top: 24px; padding-bottom: 40px; }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XecSuite status</title>
+  <meta name="description" content="Live status of the XecSuite web app and API, with outage history and service notices.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://xecsuite.com">XecSuite</a>
+    <span class="sub">System status</span>
+  </header>
+  <main>
+    <section aria-labelledby="overall-title">
+      <h1 id="overall-title" class="banner" data-state="loading">Loading status…</h1>
+      <p class="meta" id="updated"></p>
+    </section>
+
+    <section aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+      <p class="hint">Each bar is one day, oldest on the left. The percentage is uptime over the last 90 days.</p>
+      <ul class="services" id="services"></ul>
+    </section>
+
+    <section aria-labelledby="notices-title">
+      <h2 id="notices-title">Notices</h2>
+      <ul class="notices" id="notices"></ul>
+    </section>
+
+    <section aria-labelledby="outages-title">
+      <h2 id="outages-title">Recent outages</h2>
+      <ul class="outages" id="outages"></ul>
+    </section>
+  </main>
+  <footer>
+    <p>Checks run every 5 minutes from servers outside our own hosting. A service counts as down after two failed checks 20 seconds apart. This page updates when a status changes and at least every 6 hours.</p>
+    <p>Questions: <a href="mailto:security@xecsuite.com">security@xecsuite.com</a></p>
+  </footer>
+  <noscript><p class="meta">This page needs JavaScript to show the current status.</p></noscript>
+</body>
+</html>

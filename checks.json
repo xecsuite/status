@@ -1,0 +1,15 @@
+[
+  {
+    "id": "web",
+    "name": "Web app",
+    "url": "https://app.xecsuite.com/",
+    "expectStatus": 200
+  },
+  {
+    "id": "api",
+    "name": "API",
+    "url": "https://api.xecsuite.com/healthz",
+    "expectStatus": 200,
+    "expectJson": { "status": "ok" }
+  }
+]

@@ -1,0 +1,79 @@
+# Probes the XecSuite web app and API every 5 minutes from GitHub's runners,
+# saves state changes to data/, and publishes the page to GitHub Pages.
+# Needs: Settings -> Pages -> Source: GitHub Actions.
+name: Status check
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/**'
+      - 'checks.json'
+      - 'data/notices.json'
+      - '.github/workflows/check.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: status-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      save: ${{ steps.check.outputs.save }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: check
+        name: Probe services
+        run: node scripts/check.mjs
+      - name: Save status
+        if: steps.check.outputs.save == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/status.json data/outages.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Status update $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.save == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build site
+        run: |
+          mkdir -p _site/data
+          cp site/* _site/
+          cp scripts/status-core.mjs checks.json _site/
+          cp data/*.json _site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
