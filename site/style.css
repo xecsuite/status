@@ -85,6 +85,13 @@ ul { list-style: none; padding: 0; margin: 0; }
 .bar.partial { background: var(--partial); }
 .bar.down { background: var(--down); }
 
+h1 { font-size: 24px; margin: 24px 0 4px; }
+.top nav a { color: var(--muted); }
+.top nav a[aria-current="page"] { color: var(--text); font-weight: 600; text-decoration: none; }
+.release { margin-top: 8px; }
+.release ul { list-style: disc; padding-left: 20px; }
+.release li { margin: 4px 0; }
+
 .outages li { padding: 6px 0; border-bottom: 1px solid var(--border); }
 
 footer { color: var(--muted); font-size: 14px; padding-top: 24px; padding-bottom: 40px; }

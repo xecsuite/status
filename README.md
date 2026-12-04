@@ -19,7 +19,7 @@ names or private addresses in it.
 | `data/status.json` | Current state of each service and when it last changed (written by the workflow) |
 | `data/outages.json` | Start and end of every outage (written by the workflow) |
 | `data/notices.json` | Notices we write by hand: maintenance, incident updates |
-| `site/` | The page: HTML, CSS and a small script that reads the JSON files |
+| `site/` | The status page (HTML, CSS and a small script that reads the JSON files) and the changelog page |
 | `scripts/` | The checker, its pure logic, and tests |
 
 ## Post a notice
@@ -35,6 +35,14 @@ within a few minutes.
   "body": "The API restarted for an update. Expect up to 2 minutes of errors."
 }
 ```
+
+## Add a changelog entry
+
+The changelog is `site/changelog.html`, written by hand. Add a new
+`<article class="release">` at the top of `<main>` with the release date and
+one line per change a customer can see or that affects their data. Leave out
+customer names, internal tools and features that are switched off. Merge to
+`main`; the page updates within a few minutes.
 
 ## Add or change a check
 
